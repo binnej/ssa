@@ -19,7 +19,7 @@ Met dit programma sleep je die zip erin en krijg je **één PDF** terug:
 - **Snel navigeren.** De PDF bevat bladwijzers per klas en per leerling.
 - **Privacyvriendelijk (GDPR).** Alles gebeurt lokaal op je eigen computer. Er wordt niets geüpload of naar een server gestuurd, en tijdelijke bestanden worden na elke leerling gewist.
 - **Geen installatie nodig voor leerkrachten.** Dubbelklik op het `.exe`-bestand en het werkt.
-
+Het `.exe` bestand vind je hierboven in het `dist` mapje. Lees wel eerst even de installatie-instructies onderaan. Gezien dit een klein projectje is en niet veel mensen dit programma gebruiken, vertrouwt windows het bestand niet. 
 ---
 
 ## Over dit programma
