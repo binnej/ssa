@@ -1,15 +1,18 @@
 # Merge Student's submissions from Smart School (smartschool.be) upload zone into one large PDF document
 
+Merge a zip of student submissions into **one PDF**, with a small header on each submission (student name, class, number of files submitted, page number, optional custom field). Everything runs locally; nothing is uploaded anywhere (GDPR-friendly).
+
+The window and header texts are available in **Dutch and English**. The language is detected from Windows (Dutch if the Windows display language or region is Dutch, otherwise English) and can be switched in the window. Translations live in the `STR` dictionary at the top of the Python file.
+
+Want to try? Download the .exe file from de dist folder. Since this is a small project, windows will not trust this app. Windows SmartScreen may show "unknown publisher" on first run (the exe is unsigned): choose *More info → Run anyway*, or have IT approve it.
+
+
 > ## ⚠️ This is a vibe-coded project
 > This program was written entirely by an AI assistant (Claude) in a single chat session, directed by a non-programmer's requirements and **not reviewed line by line by a human**. The complete conversation is included in the [appendix](#appendix-the-complete-chat-session).
 >
 > **What was tested (by the AI, on Linux, with synthetic zips and a fake converter):** zip scanning, class/no-class detection, file selection, header stamping (border, page numbers, custom field, chopping), recto-verso padding, blank header pages, bookmarks, the Dutch/English texts.
 > **What the AI could not test:** the real Microsoft Word conversion, the Tkinter window and the PyInstaller `.exe` build. The author reports that a first real run produced good output ("output looks good"), but the later changes (borders, page numbers, custom field, language, all-submissions mode, headerless mode, start-up message, full-width border, right-aligned page number) have **not** been run in the real window by the AI.
 > **Please try it on a small real zip before relying on it.** Student work is involved, so check the output page by page the first time. Use at your own risk.
-
-Merge a zip of student submissions into **one PDF**, with a small header on each submission (student name, class, number of files submitted, page number, optional custom field). Everything runs locally; nothing is uploaded anywhere (GDPR-friendly).
-
-The window and header texts are available in **Dutch and English**. The language is detected from Windows (Dutch if the Windows display language or region is Dutch, otherwise English) and can be switched in the window. Translations live in the `STR` dictionary at the top of the Python file.
 
 ## Features
 
