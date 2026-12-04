@@ -1,18 +1,112 @@
-# Merge Student's submissions from Smart School (smartschool.be) upload zone into one large PDF document
+# Inzendingen samenvoegen voor Smart School
 
-Merge a zip of student submissions into **one PDF**, with a small header on each submission (student name, class, number of files submitted, page number, optional custom field). Everything runs locally; nothing is uploaded anywhere (GDPR-friendly).
+Voeg alle inzendingen van je leerlingen uit de uploadzone van Smart School (smartschool.be) samen tot **één PDF**, klaar om na te kijken of af te drukken.
 
-The window and header texts are available in **Dutch and English**. The language is detected from Windows (Dutch if the Windows display language or region is Dutch, otherwise English) and can be switched in the window. Translations live in the `STR` dictionary at the top of the Python file.
+---
 
-Want to try? Download the .exe file from de dist folder. Since this is a small project, windows will not trust this app. Windows SmartScreen may show "unknown publisher" on first run (the exe is unsigned): choose *More info → Run anyway*, or have IT approve it.
+## Inleiding
 
+Wie een opdracht laat indienen via Smart School, krijgt achteraf een zip met per leerling een map vol bestanden. Dat nakijken is omslachtig: honderden bestanden openen, de juiste (laatste) versie zoeken, bijhouden welk document van wie is, en dan nog afdrukken.
 
-> ## ⚠️ This is a vibe-coded project
-> This program was written entirely by an AI assistant (Claude) in a single chat session, directed by a non-programmer's requirements and **not reviewed line by line by a human**. The complete conversation is included in the [appendix](#appendix-the-complete-chat-session).
+Met dit programma sleep je die zip erin en krijg je **één PDF** terug:
+
+- **Alles in één document.** Geen honderd Word-bestanden meer openen of afdrukken. Eén PDF, in dezelfde volgorde als in de zip.
+- **Altijd weten van wie het is.** Bovenaan elke pagina staat een klein kader met naam, klas, aantal ingediende bestanden en een paginanummer (`1 / 4`). Je ziet meteen waar een nieuwe inzending begint.
+- **Het juiste bestand.** Standaard wordt per leerling het meest recente bestand gebruikt. Wil je alles zien, dan kan je ook alle inzendingen laten opnemen.
+- **Problemen vallen op.** Heeft een leerling meerdere bestanden ingediend, dan staat dat in vet in de hoofding. Lege mappen en onbruikbare bestanden (beschadigd, met wachtwoord) krijgen een eigen pagina met een melding, zodat niemand ongemerkt wegvalt.
+- **Klaar voor afdrukken.** Met de recto-verso-optie begint elke inzending op een oneven pagina, zodat je inzendingen na het dubbelzijdig afdrukken niet door elkaar loopt.
+- **Plaats voor je score.** Met een eigen veld in de hoofding (bv. `Score: ____ / 20`) heb je op elke inzending meteen een vakje om met de hand in te vullen.
+- **Snel navigeren.** De PDF bevat bladwijzers per klas en per leerling.
+- **Privacyvriendelijk (GDPR).** Alles gebeurt lokaal op je eigen computer. Er wordt niets geüpload of naar een server gestuurd, en tijdelijke bestanden worden na elke leerling gewist.
+- **Geen installatie nodig voor leerkrachten.** Dubbelklik op het `.exe`-bestand en het werkt.
+
+---
+
+## Over dit programma
+
+> **⚠️ Dit programma is volledig met Claude (AI) geschreven.**
+> De code is geschreven door de AI-assistent Claude in één chatsessie, op basis van de wensen van iemand zonder programmeerachtergrond. De code is **niet regel per regel nagekeken door een mens**. De volledige chatgeschiedenis staat onderaan in de [bijlage](#appendix-the-complete-chat-session).
 >
-> **What was tested (by the AI, on Linux, with synthetic zips and a fake converter):** zip scanning, class/no-class detection, file selection, header stamping (border, page numbers, custom field, chopping), recto-verso padding, blank header pages, bookmarks, the Dutch/English texts.
-> **What the AI could not test:** the real Microsoft Word conversion, the Tkinter window and the PyInstaller `.exe` build. The author reports that a first real run produced good output ("output looks good"), but the later changes (borders, page numbers, custom field, language, all-submissions mode, headerless mode, start-up message, full-width border, right-aligned page number) have **not** been run in the real window by the AI.
-> **Please try it on a small real zip before relying on it.** Student work is involved, so check the output page by page the first time. Use at your own risk.
+> **Wat de AI heeft getest** (op Linux, met nagemaakte zips en een nagemaakte Word-converter): het inlezen van de zip, klas/geen klas, bestandskeuze, de hoofding (kader, paginanummers, eigen veld, afkappen), recto-verso, lege hoofdingpagina's, bladwijzers en de Nederlandse/Engelse teksten.
+> **Wat de AI niet kon testen:** de echte Word-conversie, het Tkinter-venster en het bouwen van de `.exe` met PyInstaller. De eerste echte test door de auteur gaf een goed resultaat, maar latere aanpassingen (kaders, paginanummers, eigen veld, taal, alle inzendingen, zonder hoofding, startbericht, kader over de volledige breedte, rechts uitgelijnd paginanummer) zijn door de AI niet in het echte venster uitgevoerd.
+>
+> **Probeer het eerst uit op een kleine, echte zip** voordat je erop vertrouwt. Het gaat om werk van leerlingen: controleer de eerste keer de uitvoer pagina per pagina. Gebruik op eigen risico.
+
+---
+
+## Handleiding
+
+### 1. Zip downloaden uit Smart School
+Download in Smart School de ingediende bestanden van de opdracht als zip-bestand. Het programma herkent twee structuren automatisch:
+
+1. `Klas/Leerling/bestanden…` (de klas komt in de hoofding en de bladwijzers)
+2. `Leerling/bestanden…` (zonder klas)
+
+### 2. Programma starten
+Dubbelklik op `InzendingenSamenvoegen.exe`. Het venster opent in het Nederlands als je Windows in het Nederlands staat (taal of regio), anders in het Engels. Je kan de taal in het venster zelf wisselen.
+
+### 3. Instellingen kiezen
+1. Kies de **zip** met de inzendingen.
+2. Kies het **type inzendingen**:
+   - **Word** (`.doc`, `.docx`, `.docm`, `.odt`, `.rtf`): de bestanden worden door jouw eigen Microsoft Word naar PDF omgezet, dus de opmaak is precies wat Word toont.
+   - **PDF**: ingediende PDF's worden gebruikt zoals ze zijn (Word is dan niet nodig).
+3. Stel de opties in:
+
+| Optie | Wat het doet |
+|---|---|
+| Mapstructuur | Automatisch herkennen, met klassen of zonder klassen |
+| Recto-verso | Elke inzending begint op een oneven pagina; zo nodig wordt een witte pagina ingevoegd |
+| Lege pagina voor lege mappen | Een pagina met enkel de hoofding voor leerlingen met een lege map |
+| Alle inzendingen opnemen | Alle bestanden van een leerling, oudste eerst. Anders enkel het nieuwste |
+| Geen hoofding | Geen hoofding, kader, paginanummer of extra veld |
+| Hoofding op elke pagina | Anders enkel op de eerste pagina van elke inzending |
+| Paginanummer in hoofding | Per inzending, in de hele PDF of geen. Weergegeven als `1 / 4`, rechts uitgelijnd |
+| Extra veld in hoofding | Vrije tekst achteraan in de hoofding (bv. `Score: ____ / 20`); wat niet past, wordt afgekapt |
+
+4. Klik op **PDF maken**.
+
+### 4. Wachten en opslaan
+- Bij het eerste Word-document start Word op de achtergrond. Dat kan **tot een minuut** duren. De voortgangsbalk toont dan "Word wordt gestart... even geduld". Daarna gaat het veel sneller.
+- Kies waar je de PDF wilt bewaren.
+- In het logvenster zie je waarschuwingen: lege mappen, leerlingen met meerdere bestanden, genegeerde bestanden en mislukte conversies.
+
+### 5. Controleren
+Bekijk de eerste keer de PDF aandachtig: staan de hoofdingen goed, kloppen de bladwijzers, en lijkt een Word-document netjes op het origineel?
+
+> De hoofding wordt over het document heen getekend (de pagina wordt niet verkleind). Staat er tekst helemaal bovenaan de pagina, dan kan de hoofding die bedekken.
+
+---
+
+## Installatie-instructies
+
+### Voor leerkrachten (met het `.exe`-bestand)
+1. Download `InzendingenSamenvoegen.exe` uit de map `dist` van deze repository.
+2. Dubbelklik om te starten. Python is **niet** nodig.
+3. **Windows SmartScreen** toont bij de eerste keer mogelijk "Onbekende uitgever", omdat het bestand niet digitaal ondertekend is. Kies *Meer info → Toch uitvoeren*, of vraag je ICT-coördinator het goed te keuren.
+4. Voor de Word-modus heb je **Microsoft Word** nodig op dezelfde computer. Voor de PDF-modus niet.
+
+Vereisten: Windows.
+
+### Het `.exe`-bestand bouwen (eenmalig, door één persoon)
+Heb je geen kant-en-klaar `.exe`-bestand, dan kan iemand met Python het zelf bouwen:
+
+```bat
+build_exe.bat
+```
+
+Dit installeert de benodigde pakketten en maakt `dist\InzendingenSamenvoegen.exe` met PyInstaller (`--onefile --windowed`). Dat bestand kan je daarna aan collega's bezorgen.
+
+### Draaien vanuit de broncode (voor ontwikkelaars)
+```bat
+pip install pypdf reportlab pywin32
+python inzendingen_samenvoegen.py
+```
+Vereist Python 3.9+.
+
+---
+---
+
+# Technical documentation (English)
 
 ## Features
 
@@ -38,6 +132,7 @@ Want to try? Download the .exe file from de dist folder. Since this is a small p
 - A message and a moving progress bar while Word starts up (the first document can take up to a minute).
 - Log with warnings (empty folders, multiple files, ignored files, failures). Moodle name suffixes (`_123456_assignsubmission_file_`) are removed from student names.
 - Temporary files are deleted after each student.
+- The window and header texts are available in **Dutch and English**. The language is detected from Windows (Dutch if the Windows display language or region is Dutch, otherwise English) and can be switched in the window. Translations live in the `STR` dictionary at the top of the Python file.
 
 ## Requirements
 
@@ -45,27 +140,6 @@ Want to try? Download the .exe file from de dist folder. Since this is a small p
 - Microsoft Word (only for Word mode; PDF mode does not need it).
 - To **run from source**: Python 3.9+ with `pypdf`, `reportlab`, `pywin32`.
 - To **build the `.exe`**: additionally `pyinstaller` (done by `build_exe.bat`).
-
-## Usage
-
-### For teachers (with the `.exe`)
-1. Double-click `InzendingenSamenvoegen.exe`.
-2. Choose the zip, choose Word or PDF mode, set the options, click **PDF maken / Create PDF**.
-3. Choose where to save the PDF.
-
-Windows SmartScreen may show "unknown publisher" on first run (the exe is unsigned): choose *More info → Run anyway*, or have IT approve it.
-
-### Building the `.exe` (once, by one person)
-```bat
-build_exe.bat
-```
-This installs the dependencies and produces `dist\InzendingenSamenvoegen.exe` with PyInstaller (`--onefile --windowed`).
-
-### Running from source
-```bat
-pip install pypdf reportlab pywin32
-python inzendingen_samenvoegen.py
-```
 
 ## Options in the window
 
